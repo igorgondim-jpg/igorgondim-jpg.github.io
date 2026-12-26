@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Igor Gondim</title>
+<meta name="description" content="Página de testes e aprendizado de Igor Gondim.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='black'/><rect x='13' y='6' width='6' height='20' fill='%23ffc93c'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --fundo: #000; --texto: #f3f1ea; --suave: #a9a69c; --linha: #33312c; --destaque: #ffc93c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 400 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .caixa { width: min(1120px, 100%); margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+  /* Abertura */
+  .abertura { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; padding-block: 56px; }
+  h1 { font-size: clamp(84px, 19vw, 232px); line-height: .94; letter-spacing: -.045em; margin: 0 0 .28em -.04em; cursor: default; }
+  h1 .palavra { display: block; white-space: nowrap; }
+  h1 .letra { display: inline-block; font-weight: var(--peso, 300); }
+  .intro { font-size: clamp(20px, 2.4vw, 27px); line-height: 1.4; max-width: 25em; margin: 0 0 32px; text-wrap: pretty; }
+
+  .acoes { display: flex; flex-wrap: wrap; gap: 14px; }
+  .botao {
+    font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer;
+    padding: 16px 28px; border-radius: 6px; border: 2px solid var(--destaque);
+    background: var(--destaque); color: #000; transition: background .15s, color .15s, border-color .15s;
+  }
+  .botao:hover { background: #fff; border-color: #fff; }
+  .botao.vazado { background: none; color: var(--texto); border-color: #6b675d; font-weight: 500; }
+  .botao.vazado:hover { border-color: var(--texto); }
+  .dica { color: var(--suave); font-size: 16px; margin: 18px 0 0; max-width: 34em; }
+
+  /* Conteúdo */
+  section { border-top: 1px solid var(--linha); padding: clamp(56px, 9vw, 104px) 0; }
+  h2 { font-size: clamp(32px, 5vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.025em; margin: 0 0 40px; max-width: 14em; text-wrap: balance; }
+  ol { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  li { counter-increment: passo; }
+  li::before { content: counter(passo); display: block; font-size: 64px; font-weight: 200; line-height: 1; color: var(--destaque); margin-bottom: 14px; }
+  li strong { display: block; font-size: 21px; line-height: 1.25; margin-bottom: 6px; }
+  li span { color: var(--suave); }
+  .dados p { font-size: clamp(19px, 2vw, 23px); max-width: 32em; margin: 0 0 18px; }
+  .dados a, footer a { color: var(--destaque); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  footer { border-top: 1px solid var(--linha); padding: 28px 0 40px; color: var(--suave); font-size: 16px; }
+
+  :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 820px) {
+    ol { grid-template-columns: 1fr; gap: 26px; }
+    li { display: grid; grid-template-columns: 56px 1fr; }
+    li::before { grid-row: 1 / 3; font-size: 48px; margin: 0; }
+  }
+  @media (max-width: 520px) { .botao { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="caixa abertura">
+    <h1 aria-label="Igor Gondim">
+      <span class="palavra" aria-hidden="true">Igor</span>
+      <span class="palavra" aria-hidden="true">Gondim</span>
+    </h1>
+    <p class="intro">Esta página é destinada a testes e aprendizado. Montei um formulário e preciso de gente para testar.</p>
+    <div class="acoes">
+      <a class="botao" id="formulario" href="https://script.google.com/macros/s/AKfycbz9TSXsOMa713QKJKQx8iyTXNJBH6gO47788oxh_YzTX_Q8Cte-NIsbX_USYBW9uu3m1g/exec">Preencher cadastro</a>
+      <button class="botao vazado" id="copiar" type="button">Copiar link</button>
+    </div>
+    <p class="dica" id="dica" role="status">Se o formulário não abrir, copie o link e cole numa janela anônima do navegador.</p>
+  </div>
+
+  <section>
+    <div class="caixa">
+      <h2>O que acontece quando você envia</h2>
+      <ol>
+        <li><strong>Você preenche</strong><span>Nome, idade, e-mail e foto. A observação é opcional.</span></li>
+        <li><strong>O sistema confere</strong><span>Se faltar algo, ele avisa antes de gravar.</span></li>
+        <li><strong>Os dados são guardados</strong><span>O cadastro vira uma linha na minha planilha, e a foto vai para uma pasta.</span></li>
+        <li><strong>Eu recebo um aviso</strong><span>Um e-mail automático me conta que chegou cadastro novo.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dados">
+    <div class="caixa">
+      <h2>Seus dados</h2>
+      <p>Uso o que você enviar só para testar este projeto.</p>
+      <p>Quer que eu apague seu cadastro? Escreva para <a href="mailto:igor.gondim@gmail.com?subject=Apagar%20meu%20cadastro">igor.gondim@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="caixa">Feito por Igor Gondim para estudo, com ajuda do Claude.</div></footer>
+
+<script>
+  // Botão que copia o link do formulário
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const link = document.getElementById('formulario').href;
+    const dica = document.getElementById('dica');
+    try {
+      await navigator.clipboard.writeText(link);
+      dica.textContent = 'Link copiado. Agora cole numa janela anônima do navegador.';
+    } catch (e) {
+      dica.textContent = 'Não consegui copiar. Segure o dedo em "Preencher cadastro" e escolha copiar o link.';
+    }
+  });
+
+  // Nome que engrossa perto do mouse ou do dedo
+  const letras = [];
+  document.querySelectorAll('.palavra').forEach(palavra => {
+    const texto = palavra.textContent;
+    palavra.textContent = '';
+    for (const caractere of texto) {
+      const span = document.createElement('span');
+      span.className = 'letra';
+      span.textContent = caractere;
+      palavra.append(span);
+      letras.push(span);
+    }
+  });
+
+  const pesar = (letra, forca) => letra.style.setProperty('--peso', Math.round(200 + 600 * forca));
+  // Repouso: o peso cresce da primeira à última letra
+  const repouso = () => letras.forEach((letra, i) => pesar(letra, i / (letras.length - 1)));
+  repouso();
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const titulo = document.querySelector('h1');
+    titulo.addEventListener('pointermove', evento => {
+      const alcance = titulo.offsetHeight * 0.8;
+      const forcas = letras.map(letra => {
+        const r = letra.getBoundingClientRect();
+        const distancia = Math.hypot(evento.clientX - r.left - r.width / 2, evento.clientY - r.top - r.height / 2);
+        return Math.max(0, 1 - distancia / alcance);
+      });
+      letras.forEach((letra, i) => pesar(letra, forcas[i]));
+    });
+    titulo.addEventListener('pointerleave', repouso);
+  }
+</script>
+</body>
+</html>
