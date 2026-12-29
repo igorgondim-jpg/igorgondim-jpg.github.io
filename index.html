@@ -51,6 +51,8 @@
   .dados a, footer a { color: var(--destaque); text-underline-offset: 4px; overflow-wrap: anywhere; }
   footer { border-top: 1px solid var(--linha); padding: 28px 0 40px; color: var(--suave); font-size: 16px; }
 
+  .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+  footer a { color: var(--suave); }
   :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   @media (max-width: 820px) {
     ol { grid-template-columns: 1fr; gap: 26px; }
@@ -96,7 +98,7 @@
   </section>
 </main>
 
-<footer><div class="caixa">Feito por Igor Gondim para estudo, com ajuda do Claude.</div></footer>
+<footer><div class="caixa rodape"><span>Feito por Igor Gondim para estudo, com ajuda do Claude.</span><a href="https://script.google.com/macros/s/AKfycbzZvYTzLLYeciCsqNCfNpGD-LsbwraZR4yZPH8lOhUj5ox-yh7wLV1KmR3VBBaISzZNIg/exec" target="_blank" rel="noopener">Área do administrador</a></div></footer>
 
 <script>
   // Botão que copia o link do formulário
